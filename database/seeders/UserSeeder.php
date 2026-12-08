@@ -13,7 +13,7 @@ class UserSeeder extends Seeder
         User::create([
             'name' => 'Administrador',
             'email' => 'admin@ecommerce.test',
-            'password' => 'nimda',
+            'password' => env('ADMIN_PASSWORD', 'nimda'),
             'role' => User::ROLE_ADMIN,
         ]);
 
