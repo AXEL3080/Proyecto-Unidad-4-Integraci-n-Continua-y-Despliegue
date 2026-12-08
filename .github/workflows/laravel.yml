@@ -62,7 +62,6 @@ jobs:
         run: npm install -g @railway/cli
 
       - name: Desplegar en Railway
-        run: railway up --ci --service "$RAILWAY_SERVICE"
+        run: railway up --ci --service 9256f470-a526-458a-a983-f1b229b390ba
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
-          RAILWAY_SERVICE: ${{ vars.RAILWAY_SERVICE }}
