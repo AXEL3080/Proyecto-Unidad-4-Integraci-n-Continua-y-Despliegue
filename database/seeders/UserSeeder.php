@@ -12,7 +12,7 @@ class UserSeeder extends Seeder
         // Administrador (el modelo hashea la contraseña automáticamente)
         User::create([
             'name' => 'Administrador',
-            'email' => 'admin@ecommerce.test',
+            'email' => 'pikegerard795@gmail.com',
             'password' => env('ADMIN_PASSWORD', 'nimda'),
             'role' => User::ROLE_ADMIN,
         ]);
