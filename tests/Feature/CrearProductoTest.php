@@ -77,4 +77,20 @@ class CrearProductoTest extends TestCase
 
         $this->assertDatabaseMissing('products', ['name' => 'Lámpara']);
     }
+
+    // Valida que un producto sin nombre no se guarde
+    public function test_producto_sin_nombre_no_se_guarda(): void
+    {
+        $cliente = User::factory()->create(['role' => User::ROLE_CUSTOMER]);
+        $categoria = Category::create(['name' => 'Deportes']);
+
+        $this->actingAs($cliente)->post('/products', [
+            'name' => '',
+            'price' => 500,
+            'stock' => 10,
+            'categories' => [$categoria->id],
+        ])->assertSessionHasErrors('name');
+
+        $this->assertDatabaseCount('products', 0);
+    }
 }
