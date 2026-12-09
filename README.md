@@ -42,13 +42,12 @@
 
 
 
-<p align="center">
-  <img src="./banner.svg" alt="E-commerce CI/CD" width="100%"/>
-</p>
+
+
 
 <p align="center">
   <a href="https://github.com/OWNER/REPO/actions/workflows/laravel.yml">
-    <img src="https://github.com/OWNER/REPO/actions/workflows/laravel.yml/badge.svg" alt="CI/CD"/>
+    
   </a>
   <img src="https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white" alt="Laravel 12"/>
   <img src="https://img.shields.io/badge/PHP-8.2-777BB4?logo=php&logoColor=white" alt="PHP 8.2"/>
@@ -64,21 +63,21 @@
 
 ---
 
-## 📖 Descripción
+## Descripción
 
 Proyecto de la **Unidad 4** de Programación Web Avanzada. Tomamos el sistema del **Mini Proyecto 3** (Laravel 12 con inicio de sesión en dos pasos) y lo convertimos en una aplicación publicada en internet, con un pipeline de **Integración Continua** que corre las pruebas en cada cambio y un flujo de **Despliegue Continuo** que publica automáticamente cada cambio que llega a `main`.
 
-## 🧭 Flujo de trabajo
+## Flujo de trabajo
 
 ```mermaid
 flowchart LR
-    A[💻 Push o Pull Request] --> B[⚙️ GitHub Actions]
-    B --> C{🧪 Pruebas}
-    C -- Fallan --> X[❌ Se detiene]
+    A[ Push o Pull Request] --> B[ GitHub Actions]
+    B --> C{ Pruebas}
+    C -- Fallan --> X[ Se detiene]
     C -- Pasan --> D{¿Rama main?}
-    D -- No --> E[✅ Solo CI]
-    D -- Sí --> F[🚀 Railway]
-    F --> G[🌐 Producción]
+    D -- No --> E[ Solo CI]
+    D -- Sí --> F[ Railway]
+    F --> G[ Producción]
 ```
 
 | Etapa | Qué hace |
@@ -87,7 +86,7 @@ flowchart LR
 | **CD** | Solo en `main`, y solo si el CI pasó: envía el código a Railway con `railway up` |
 | **Producción** | Migraciones, seeders y `storage:link` al arrancar (ver `Procfile`) |
 
-## 🔀 Git y GitHub
+##  Git y GitHub
 
 **Flujo que seguimos**
 
@@ -105,7 +104,7 @@ flowchart LR
 | `feat/resend-mail` | #2 | Envío de correo con Resend |
 | `fix/package-lock` | #3 | Se agrega `package-lock.json` para que `npm ci` funcione en el CI |
 
-## 🔄 Integración Continua (CI)
+##  Integración Continua (CI)
 
 El workflow está en `.github/workflows/laravel.yml` y se ejecuta en cada `push` y en cada `pull_request` hacia `main`.
 
@@ -123,7 +122,7 @@ El workflow está en `.github/workflows/laravel.yml` y se ejecuta en cada `push`
 
 **Ventajas de automatizar las pruebas:** cada cambio se valida igual, sin depender de que alguien se acuerde de correrlas; los errores aparecen en el PR, antes del merge; y el equipo sabe en todo momento si `main` está estable.
 
-## 🧪 Pruebas automáticas
+##  Pruebas automáticas
 
 Las pruebas viven en `tests/Feature/` y cubren:
 
@@ -140,7 +139,7 @@ Para correrlas en tu computadora:
 php artisan test
 ```
 
-## 🚀 Despliegue continuo (CD)
+##  Despliegue continuo (CD)
 
 Cuando un cambio llega a `main` y el CI pasa, el job **Despliegue continuo (Railway)** publica la aplicación automáticamente con `railway up`. El token de Railway está guardado como secreto de GitHub (`RAILWAY_TOKEN`), así que no aparece en el código.
 
@@ -148,7 +147,7 @@ Cuando un cambio llega a `main` y el CI pasa, el job **Despliegue continuo (Rail
 
 **Ventajas:** cada cambio llega a producción sin pasos manuales, se reduce el error humano y la versión publicada siempre corresponde a un commit que pasó las pruebas.
 
-## ☁️ Despliegue en la nube
+##  Despliegue en la nube
 
 | Elemento | Valor |
 |---|---|
@@ -171,9 +170,9 @@ Cuando un cambio llega a `main` y el CI pasa, el job **Despliegue continuo (Rail
 | Configuración | archivo `.env` local | variables en Railway |
 | Base de datos | SQLite local | SQLite en el contenedor, se reinicia en cada despliegue |
 
-> ⚠️ En el plan gratuito de Resend, el código de verificación solo llega al correo de la cuenta del administrador. Para entrar en producción usa esa cuenta.
+>  En el plan gratuito de Resend, el código de verificación solo llega al correo de la cuenta del administrador. Para entrar en producción usa esa cuenta.
 
-## 💻 Instalación local
+##  Instalación local
 
 ```bash
 git clone https://github.com/OWNER/REPO.git
@@ -189,22 +188,22 @@ php artisan serve
 
 > Para ver el código de verificación en local sin enviar correos, pon `MAIL_MAILER=log` en tu `.env`. El código aparece en `storage/logs/laravel.log`.
 
-## ✨ Funcionalidades
+##  Funcionalidades
 
-- 🔐 Inicio de sesión con verificación en dos pasos por correo
-- 👥 Roles: administrador, gerente, vendedor y comprador, con permisos por rol
-- 📦 Gestión de productos
-- 📊 Dashboard protegido por autenticación
+-  Inicio de sesión con verificación en dos pasos por correo
+-  Roles: administrador, gerente, vendedor y comprador, con permisos por rol
+-  Gestión de productos
+-  Dashboard protegido por autenticación
 
-## 👥 Equipo
+##  Equipo
 
 | Integrante | Rol en el proyecto |
 |---|---|
-| Nombre del integrante 1 | Pruebas y CI |
-| Nombre del integrante 2 | Pruebas de productos y login |
-| Nombre del integrante 3 | Verificación en dos pasos y documentación |
+| Sergio Aaron Dorantes Martinez | Pruebas y CI |
+| Elton Brauio Toledo Cueto| Pruebas de productos y login |
+| Carlos Alberto Ozuna Pérez | Verificación en dos pasos y documentación |
 | Axel | CI/CD, despliegue y Railway |
 
 ---
 
-<p align="center"><sub>Hecho con 💜 para la Unidad 4 de Programación Web Avanzada</sub></p>
+<p align="center"><sub>Hecho con ESTRES XD para la Unidad 4 de Programación Web Avanzada</sub></p>
