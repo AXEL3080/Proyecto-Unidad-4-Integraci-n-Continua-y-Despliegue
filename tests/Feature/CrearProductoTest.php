@@ -7,6 +7,9 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+/**
+ * Pruebas de creación de productos y sus permisos por rol.
+ */
 class CrearProductoTest extends TestCase
 {
     use RefreshDatabase;
