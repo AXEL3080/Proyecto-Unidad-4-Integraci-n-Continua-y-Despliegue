@@ -35,4 +35,10 @@ class PaginasPublicasTest extends TestCase
     {
         $this->get('/login')->assertSee('Correo');
     }
+
+    // Valida que el login muestre el botón para continuar
+    public function test_login_muestra_boton_continuar(): void
+    {
+        $this->get('/login')->assertSee('Continuar');
+    }
 }
