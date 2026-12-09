@@ -29,4 +29,10 @@ class PaginasPublicasTest extends TestCase
 
         $this->actingAs($cliente)->get('/')->assertStatus(200);
     }
+
+    // Valida que el login muestre el campo de correo
+    public function test_login_muestra_campo_de_correo(): void
+    {
+        $this->get('/login')->assertSee('Correo');
+    }
 }
