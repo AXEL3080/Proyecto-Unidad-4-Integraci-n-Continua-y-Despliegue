@@ -106,9 +106,10 @@ class LoginDosPasosTest extends TestCase
         return $usuario;
     }
 
-    public function test_login_sin_correo_muestra_error(): void
+  public function test_login_sin_contraseña_muestra_error(): void
 {
-    $this->post('/login', ['password' => 'nimda'])
-        ->assertSessionHasErrors('email');
+    $this->post('/login', ['email' => ''])
+        ->assertSessionHasErrors('password');
 }
+    
 }
