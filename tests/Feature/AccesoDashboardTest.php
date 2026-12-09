@@ -31,4 +31,12 @@ class AccesoDashboardTest extends TestCase
 
         $this->actingAs($admin)->get('/dashboard')->assertStatus(200);
     }
+
+        // Valida que el administrador vea su nombre en el dashboard
+    public function test_admin_ve_su_nombre_en_dashboard(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN, 'name' => 'Administrador']);
+
+        $this->actingAs($admin)->get('/dashboard')->assertSee('Administrador');
+    }
 }
