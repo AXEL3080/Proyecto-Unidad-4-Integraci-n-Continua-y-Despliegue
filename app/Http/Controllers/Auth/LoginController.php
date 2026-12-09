@@ -16,6 +16,10 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 
+/**
+ * Controla el inicio de sesión y el envío del código de verificación en dos pasos.
+ */
+
 class LoginController extends Controller
 {
     public function create(): View

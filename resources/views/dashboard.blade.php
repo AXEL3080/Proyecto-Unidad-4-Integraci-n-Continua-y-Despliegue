@@ -6,6 +6,7 @@
 </head>
 <body>
     <h1>Dashboard administrativo</h1>
+        <p>Sesión: {{ auth()->user()->name }}</p>
 
     <form method="POST" action="{{ route('logout') }}">
         @csrf
