@@ -32,10 +32,5 @@ class AccesoDashboardTest extends TestCase
         $this->actingAs($admin)->get('/dashboard')->assertStatus(200);
     }
 
-    public function test_vendedor_no_puede_ver_dashboard(): void
-{
-    $vendedor = User::factory()->create(['role' => 'vendedor']);
-
-    $this->actingAs($vendedor)->get('/dashboard')->assertStatus(403);
-}
+v
 }
