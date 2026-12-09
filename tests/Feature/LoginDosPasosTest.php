@@ -63,13 +63,25 @@ class LoginDosPasosTest extends TestCase
         $this->assertGuest();
     }
 
-        // Valida el paso 2: un código vacío no inicia sesión
+     // Valida el paso 2: un código vacío no inicia sesión
     public function test_codigo_vacio_no_inicia_sesion(): void
     {
         $usuario = $this->usuarioConCodigo('123456');
 
         $this->withSession(['2fa:user_id' => $usuario->id])
             ->post('/two-factor', ['code' => ''])
+            ->assertSessionHasErrors('code');
+
+        $this->assertGuest();
+    }
+
+        // Valida el paso 2: un código con formato incorrecto no inicia sesión
+    public function test_codigo_con_formato_incorrecto_no_inicia_sesion(): void
+    {
+        $usuario = $this->usuarioConCodigo('123456');
+
+        $this->withSession(['2fa:user_id' => $usuario->id])
+            ->post('/two-factor', ['code' => '12345'])
             ->assertSessionHasErrors('code');
 
         $this->assertGuest();
