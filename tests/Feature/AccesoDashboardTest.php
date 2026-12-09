@@ -31,5 +31,4 @@ class AccesoDashboardTest extends TestCase
 
         $this->actingAs($admin)->get('/dashboard')->assertStatus(200);
     }
-
 }
