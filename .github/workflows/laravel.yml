@@ -28,6 +28,12 @@ jobs:
       - name: Instalar dependencias de Composer
         run: composer install --no-interaction --prefer-dist --no-progress
 
+      - name: Instalar dependencias de Node
+        run: npm ci
+
+      - name: Compilar assets (build)
+        run: npm run build
+
       - name: Configurar entorno
         run: |
           cp .env.example .env
