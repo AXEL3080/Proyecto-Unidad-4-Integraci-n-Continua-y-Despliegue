@@ -61,4 +61,20 @@ class CrearProductoTest extends TestCase
 
         $this->assertDatabaseMissing('products', ['name' => 'Lámpara']);
     }
+
+    // Valida que un administrador no pueda crear productos (solo los clientes pueden)
+    public function test_administrador_no_puede_crear_productos(): void
+    {
+        $administrador = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $categoria = Category::create(['name' => 'Hogar']);
+
+        $this->actingAs($administrador)->post('/products', [
+            'name' => 'Lámpara',
+            'price' => 300,
+            'stock' => 5,
+            'categories' => [$categoria->id],
+        ])->assertStatus(403);
+
+        $this->assertDatabaseMissing('products', ['name' => 'Lámpara']);
+    }
 }
