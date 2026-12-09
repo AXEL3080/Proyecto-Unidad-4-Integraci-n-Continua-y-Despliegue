@@ -5,6 +5,11 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
+/**
+ * Crea los usuarios de prueba: un administrador y usuarios
+ * con los roles gerente, vendedor y comprador.
+ */
+
 class UserSeeder extends Seeder
 {
     public function run(): void
